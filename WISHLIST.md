@@ -128,8 +128,8 @@ P2 = nice.
   no periods.
 - Ask: a setting or rule hook for commit style (tense, bullet punctuation) that
   the validators and prompts honor.
-- Repo coverage: RULES.md, the `conventional-commit-style` rule, and `/cc`
-  override the prompts in-session; the CLI stays unusable for this style.
+- Repo coverage: RULES.md and `/cc` override the prompts in-session; the CLI
+  stays unusable for this style.
 - Evidence: strings in the 18.22.2 binary ("Summary must start with a
   past-tense verb", "Body item is missing a period"), 2026-11-18.
 - Status: idea.
@@ -140,12 +140,15 @@ P2 = nice.
   lands; it also interrupts compliant commits (2 triggers for 1 commit).
 - Ask: a rule mode that re-checks the retry with a bound, or a gate that fires
   only on violations.
-- Repo coverage: RULES.md lines and `/cc` step 5 (validate before preview)
+- Repo coverage: the RULES.md commit line and `/cc`'s Message section; the
+  commit-style rule was removed 2026-11-18
   - a `commit-msg` hook would be a hard block, but it checks format exactly
     and tense detection stays heuristic; not adopted (2026-11-18, option A)
   - a second violation rule would alternate with the first, with no bound per
     ttsr-injection-lifecycle.md §5 (reading of the docs, untested)
 - Evidence: ttsr-injection-lifecycle.md §5; live throwaway-repo runs, 2026-11-18.
+  - in one session the rule fired 7 times and caught no violation: 6 times on
+    `git commit` text in setup scripts or an `echo`, once on an approved message
 - Status: tried.
 
 ### 13. "Not yours" does not say why
@@ -164,7 +167,7 @@ P2 = nice.
   - the entry shows as `MM` and holds the changed lines twice
   - a later plain `git commit` would record the duplicate
 - Ask: drop or rebase the staged entry for paths the commit contains
-- Repo coverage: `/cc` step 8 restores those index entries after the commits
+- Repo coverage: `/cc`'s clean-up step restores those index entries after the commits
 - Evidence: reproduced with the commit namespace alone, no model, in a
   throwaway repo on omp 18.22.2, 2026-11-18
   - the cause is inferred from the resulting index content
@@ -188,3 +191,5 @@ P2 = nice.
   - no session-archive check this time, so statuses of items 1-9 are unchanged
   - later that day: `/cc` now selects by path under the current directory;
     item 14 added
+  - commit rules consolidated into the RULES.md line and `/cc`; the
+    commit-style rule removed (item 12)

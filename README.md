@@ -12,7 +12,7 @@ My omp agent configuration: settings, context files, tool-scoped rules, a slash 
     omp/agent/RULES.md      generic one-line rules (union-merged on pull)
     omp/agent/models.yml    deepseek provider definition (API key from DEEPSEEK_API_KEY env)
     omp/agent/lsp.json      LSP overrides (basedpyright, ruff, rust-analyzer)
-    omp/agent/rules/        tool-scoped rules (no-browser, no-secrets, py-basedpyright, conventional-commit-style)
+    omp/agent/rules/        tool-scoped rules (no-browser, no-secrets, py-basedpyright)
     omp/agent/commands/     slash commands (/cc: omp commit protocol, strict Conventional Commits)
     omp/agent/skills/       skills (research)
     omp/agent/themes/       custom themes (cendre-medium, the default dark theme)
@@ -60,23 +60,21 @@ Pull on other machines: `git pull && ~/harness/omp/install.sh`.
 
 ## Committing from a session
 
-`/cc [--dry-run] [--no-changelog] [context]` commits every change under the current
-directory (staged, unstaged, untracked), grouped into one commit per logical
-change. It follows the `omp commit` protocol (select, analyze, changelog, message,
-validate) with strict Conventional Commits 1.0.0: imperative present-tense
-lowercase description, no trailing periods. It previews the whole plan and waits
-for a go before committing; `--dry-run` writes nothing. omp discovers commands
-at session start, so open a new session after `install.sh`. This repo has a
-`CHANGELOG.md`, so `/cc` adds entries under its `[Unreleased]` section.
+`/cc [instructions]` commits every change under the current directory (staged,
+unstaged, untracked), grouped into one commit per logical change. It follows the
+`omp commit` protocol (select, plan, preview, commit) with strict Conventional
+Commits 1.0.0: imperative present-tense lowercase description, no trailing
+periods. It previews the whole plan and writes nothing, changelog entries
+included, until you say go. omp discovers commands at session start, so open a
+new session after `install.sh`. This repo has a `CHANGELOG.md`, so `/cc` adds
+entries under its `[Unreleased]` section.
 
 - `/commit` is a built-in dispatched before file commands, so a file named
   `commit.md` never runs — hence `/cc`.
 - `omp commit` (the CLI) is out of scope: its validator requires past-tense
   summaries and periods on detail bullets, which contradicts the rules here.
-- The `conventional-commit-style` rule fires on `d.commit(` and `git commit`
-  - it interrupts the first attempt of each turn and injects the format
-  - the retry is exempt, so it is a reminder, not a content check
-  - even a compliant commit is interrupted once
+- Commit style lives in the RULES.md commit line, for every commit, and in
+  `cc.md` in full; no rule fires at commit time (see WISHLIST item 12)
 - `/cc` selects by path under the current directory, not by author: omp's edit
   journal does not see hand edits or `--no-session` runs
 - omp's commit namespace leaves a stale index entry for a path that was staged

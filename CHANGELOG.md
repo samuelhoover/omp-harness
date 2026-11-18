@@ -5,8 +5,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 ## [Unreleased]
 
 ### Added
-- `/cc` slash command: the `omp commit` protocol (select, analyze, changelog, message, validate, preview, commit) with strict Conventional Commits 1.0.0
-- `conventional-commit-style` rule: injects the commit format when the model writes `d.commit(` or `git commit`
+- `/cc [instructions]` slash command: the `omp commit` protocol (select, plan, preview, commit) with strict Conventional Commits 1.0.0
 - CHANGELOG.md, started from git history
 - WISHLIST items 10-13: built-in command shadowing, hardcoded commit style, reminder-only rules, unexplained "Not yours"
 
