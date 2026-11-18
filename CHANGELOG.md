@@ -16,6 +16,10 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - composer shape set to `pi` in config.yml
 - README documents `/cc`, the bash push guard, and the commit caveats
 
+### Fixed
+- `/cc` committed only edits the edit tool wrote; it now takes every change under the current directory and groups them into logical commits
+- `/cc` restores the stale index entry omp leaves for a path that was staged and then committed, after the plan's go
+
 ## 2026-11-13
 
 ### Added

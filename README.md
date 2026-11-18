@@ -60,10 +60,11 @@ Pull on other machines: `git pull && ~/harness/omp/install.sh`.
 
 ## Committing from a session
 
-`/cc [--dry-run] [--no-changelog] [context]` commits what the session changed. It
-follows the `omp commit` protocol (select, analyze, changelog, message,
+`/cc [--dry-run] [--no-changelog] [context]` commits every change under the current
+directory (staged, unstaged, untracked), grouped into one commit per logical
+change. It follows the `omp commit` protocol (select, analyze, changelog, message,
 validate) with strict Conventional Commits 1.0.0: imperative present-tense
-lowercase description, no trailing periods. It previews the message and waits
+lowercase description, no trailing periods. It previews the whole plan and waits
 for a go before committing; `--dry-run` writes nothing. omp discovers commands
 at session start, so open a new session after `install.sh`. This repo has a
 `CHANGELOG.md`, so `/cc` adds entries under its `[Unreleased]` section.
@@ -76,8 +77,13 @@ at session start, so open a new session after `install.sh`. This repo has a
   - it interrupts the first attempt of each turn and injects the format
   - the retry is exempt, so it is a reminder, not a content check
   - even a compliant commit is interrupted once
-- Commit attribution needs a persisted session: runs with `--no-session` report
-  the session's own edits as "Not yours".
+- `/cc` selects by path under the current directory, not by author: omp's edit
+  journal does not see hand edits or `--no-session` runs
+- omp's commit namespace leaves a stale index entry for a path that was staged
+  and then committed
+  - the entry shows as `MM` and holds the changed lines twice
+  - `/cc` restores those entries after the last commit, as part of the plan you approve
+  - reproduced on omp 18.22.2 with the namespace alone, no model involved
 
 ## Agent launch glue (nvim → tmux)
 

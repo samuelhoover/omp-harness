@@ -158,6 +158,18 @@ P2 = nice.
   - the cause is inferred from the flag difference, not read from source
 - Status: idea.
 
+### 14. Commit namespace corrupts the index of pre-staged paths
+- Problem: committing a path the user had already staged leaves the real index
+  with the staged diff re-applied on top of the new HEAD
+  - the entry shows as `MM` and holds the changed lines twice
+  - a later plain `git commit` would record the duplicate
+- Ask: drop or rebase the staged entry for paths the commit contains
+- Repo coverage: `/cc` step 8 restores those index entries after the commits
+- Evidence: reproduced with the commit namespace alone, no model, in a
+  throwaway repo on omp 18.22.2, 2026-11-18
+  - the cause is inferred from the resulting index content
+- Status: idea.
+
 ## Update log
 
 - 2026-09-03 — created from the onboarding interview; no real usage yet, so
@@ -174,3 +186,5 @@ P2 = nice.
     American English and bullet rules
   - added `/cc` and the commit-style rule; items 10-13 come from that work
   - no session-archive check this time, so statuses of items 1-9 are unchanged
+  - later that day: `/cc` now selects by path under the current directory;
+    item 14 added
