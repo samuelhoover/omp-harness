@@ -113,4 +113,6 @@ skills:
 theme:
   dark: cendre-medium
 composer:
-  shape: pi
+  shape: claude
+  tokenRate: false
+  providerIcon: false

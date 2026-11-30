@@ -12,7 +12,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 ### Changed
 - commit rule in RULES.md: Conventional Commits 1.0.0, imperative present tense, lowercase description, no trailing periods; it overrides omp's built-in past-tense prompts and validators
 - `install.sh` and `check.sh` link and verify `omp/agent/commands/`
-- composer shape set to `pi` in config.yml
+- composer shape set to `claude` in config.yml; tok/s readout and provider icon turned off
 - README documents `/cc`, the bash push guard, and the commit caveats
 
 ### Fixed
