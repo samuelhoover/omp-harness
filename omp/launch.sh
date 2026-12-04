@@ -14,8 +14,7 @@
 #
 # Env:
 #   OMP_LAUNCH_PRELUDE  constraint sentence (default: stdlib-first, …)
-#   OMP_LAUNCH_SPLIT    pane placement: h side-by-side (default), v below,
-#                       w new window
+#   OMP_LAUNCH_SPLIT    pane placement: h side-by-side (default), v below
 #   OMP_LAUNCH_DELAY    seconds before the draft is typed (default 3)
 #   OMP_LAUNCH_CWD      pane working directory (default: current directory)
 #   OMP_LAUNCH_TMUX     tmux command prefix (testing hook)
@@ -34,9 +33,9 @@ lines=""
 task=""
 while [ $# -gt 0 ]; do
   case "$1" in
-    --file) file="${2:-}"; shift 2 ;;
-    --lines) lines="${2:-}"; shift 2 ;;
-    --task) task="${2:-}"; shift 2 ;;
+    --file) file="${2:?launch.sh: --file needs a value}"; shift 2 ;;
+    --lines) lines="${2:?launch.sh: --lines needs a value}"; shift 2 ;;
+    --task) task="${2:?launch.sh: --task needs a value}"; shift 2 ;;
     -h|--help) usage 0 ;;
     *) echo "launch.sh: unknown argument: $1" >&2; usage 2 ;;
   esac
@@ -68,10 +67,9 @@ if [ -n "$file" ]; then
 fi
 
 case "${OMP_LAUNCH_SPLIT:-h}" in
-  h) split=split-window; dir=-h ;;
-  v) split=split-window; dir=-v ;;
-  w) split=new-window; unset dir ;;
-  *) echo "launch.sh: OMP_LAUNCH_SPLIT must be h, v, or w" >&2; exit 2 ;;
+  h) split="split-window"; dir=-h ;;
+  v) split="split-window"; dir=-v ;;
+  *) echo "launch.sh: OMP_LAUNCH_SPLIT must be h or v" >&2; exit 2 ;;
 esac
 
 tgt=()
@@ -91,11 +89,11 @@ $fileptr"
   df="$(mktemp /tmp/omp-draft.XXXXXX)"
   printf '%s\n' "$draft" > "$df"
   cmd="$(printf "${OMP_LAUNCH_CMD:-omp @%s}" "$df")"
-  tmux_cmd "$split" ${dir+"$dir"} "${tgt[@]}" -c "$cwd" -P -F '#{pane_id}' "$cmd" >/dev/null
+  tmux_cmd "$split" ${dir+"$dir"} ${tgt[@]+"${tgt[@]}"} -c "$cwd" -P -F '#{pane_id}' "$cmd" >/dev/null
 else
   # confirm-and-go: draft typed into the composer, user appends task + Enter
-  prefill="$(printf '%s %s Task: ' "$prelude" "$fileptr" | tr '\n\t' '  ' | tr -s ' ' | sed 's/^ //; s/ $//')"
-  pane="$(tmux_cmd "$split" ${dir+"$dir"} "${tgt[@]}" -c "$cwd" -P -F '#{pane_id}' "${OMP_LAUNCH_OMP:-omp}")"
+  prefill="$(printf '%s %s Task: ' "$prelude" "$fileptr" | tr '\n\t' '  ' | tr -s ' ' | sed 's/^ //')"
+  pane="$(tmux_cmd "$split" ${dir+"$dir"} ${tgt[@]+"${tgt[@]}"} -c "$cwd" -P -F '#{pane_id}' "${OMP_LAUNCH_OMP:-omp}")"
   # ponytail: fixed-delay prefill; poll pane readiness if it ever flakes
   ( sleep "${OMP_LAUNCH_DELAY:-3}"; tmux_cmd send-keys -t "$pane" -l "$prefill" ) &
 fi

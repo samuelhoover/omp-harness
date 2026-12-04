@@ -18,6 +18,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - `RULES.md` conflicts stop the pull as normal merge conflicts; the union merge attribute is gone
 - `install.sh` stops instead of overwriting an old `.pre-dotfiles` backup
 - `install.sh` prunes dangling theme links and wires `pre-commit` when installed
+- launcher drops the `w` split; `--file`, `--lines` and `--task` require a value
 
 ### Fixed
 - `/cc` committed only edits the edit tool wrote; it now takes every change under the current directory and groups them into logical commits
