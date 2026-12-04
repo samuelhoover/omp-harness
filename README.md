@@ -43,7 +43,7 @@ Not included (machine-local by design): credentials (~/.omp/agent/agent.db), ses
 
 ## Install on a new machine
 
-Prerequisites: omp installed, git identity set, each provider you use logged in with `omp login`.
+Prerequisites: omp installed, git identity set, each provider you use logged in with `omp login`, pre-commit installed.
 
     git clone https://github.com/samuelhoover/omp-harness.git ~/harness
     ~/harness/omp/install.sh

@@ -10,7 +10,7 @@ link() { # link <target> <linkpath>
   local target="$1" path="$2"
   mkdir -p "$(dirname "$path")"
   if [ -e "$path" ] && [ ! -L "$path" ]; then
-    if [ -e "$path.pre-dotfiles" ]; then rm -rf "$path.pre-dotfiles"; fi
+    [ ! -e "$path.pre-dotfiles" ] || { echo "install.sh: $path.pre-dotfiles exists; move it away first" >&2; exit 1; }
     mv "$path" "$path.pre-dotfiles"
     echo "moved $path -> $path.pre-dotfiles"
   fi
@@ -22,51 +22,19 @@ link "$REPO/omp/agent/config.yml" "$AGENT/config.yml"
 link "$REPO/omp/agent/AGENTS.md"  "$AGENT/AGENTS.md"
 link "$REPO/omp/agent/RULES.md"   "$AGENT/RULES.md"
 link "$REPO/omp/agent/models.yml" "$AGENT/models.yml"
-for f in SYSTEM.md lsp.json; do
-  [ -e "$REPO/omp/agent/$f" ] && link "$REPO/omp/agent/$f" "$AGENT/$f"
-done
-for s in "$REPO"/omp/agent/skills/*; do
-  [ -e "$s" ] || continue
-  link "$s" "$AGENT/skills/$(basename "$s")"
-done
-# drop links to skills that no longer exist in the repo (ours, dangling only)
-for s in "$AGENT"/skills/*; do
-  [ -L "$s" ] || continue
-  case "$(readlink "$s")" in
-    "$REPO"/*)
-      [ -e "$s" ] || { rm -f "$s"; echo "removed stale skill link $s"; }
-      ;;
-  esac
-done
-for s in "$REPO"/omp/agent/rules/*; do
-  [ -e "$s" ] || continue
-  link "$s" "$AGENT/rules/$(basename "$s")"
-done
-# drop links to rules that no longer exist in the repo (ours, dangling only)
-for s in "$AGENT"/rules/*; do
-  [ -L "$s" ] || continue
-  case "$(readlink "$s")" in
-    "$REPO"/*)
-      [ -e "$s" ] || { rm -f "$s"; echo "removed stale rule link $s"; }
-      ;;
-  esac
-done
-for s in "$REPO"/omp/agent/commands/*; do
-  [ -e "$s" ] || continue
-  link "$s" "$AGENT/commands/$(basename "$s")"
-done
-# drop links to commands that no longer exist in the repo (ours, dangling only)
-for s in "$AGENT"/commands/*; do
-  [ -L "$s" ] || continue
-  case "$(readlink "$s")" in
-    "$REPO"/*)
-      [ -e "$s" ] || { rm -f "$s"; echo "removed stale command link $s"; }
-      ;;
-  esac
-done
-for s in "$REPO"/omp/agent/themes/*; do
-  [ -e "$s" ] || continue
-  link "$s" "$AGENT/themes/$(basename "$s")"
+link "$REPO/omp/agent/lsp.json" "$AGENT/lsp.json"
+for d in skills rules commands themes; do
+  for s in "$REPO/omp/agent/$d"/*; do
+    [ -e "$s" ] || continue
+    link "$s" "$AGENT/$d/$(basename "$s")"
+  done
+  # drop links into the repo whose repo entry is gone
+  for s in "$AGENT/$d"/*; do
+    [ -L "$s" ] || continue
+    case "$(readlink "$s")" in
+      "$REPO"/*) [ -e "$s" ] || { rm -f "$s"; echo "removed stale $d link $s"; } ;;
+    esac
+  done
 done
 # warn about skills/rules not mirrored from the repo (machine-local drift)
 drift() { # drift <dir>: warn about entries not mirrored from the repo
@@ -78,19 +46,23 @@ drift() { # drift <dir>: warn about entries not mirrored from the repo
         "$REPO"/*) ;;
         *) echo "WARN: $e is a symlink outside the dotfiles repo";;
       esac
-    elif [ "$b" != ".DS_Store" ] && [ "${b##*.}" != "pre-dotfiles" ]; then
+    elif [ "${b##*.}" != "pre-dotfiles" ]; then
       echo "WARN: $e is machine-local (not a repo symlink)"
     fi
   done
 }
-drift "$AGENT/skills"
-drift "$AGENT/rules"
-drift "$AGENT/commands"
+for d in skills rules commands; do drift "$AGENT/$d"; done
 # marketplace plugins live in ~/.omp/plugins (machine-local): re-add ponytail and asd-ste100 on a fresh machine
 if command -v omp >/dev/null 2>&1; then
   [[ "$(omp plugin marketplace list)" == *DietrichGebert/ponytail* ]] || omp plugin marketplace add DietrichGebert/ponytail
   [[ "$(omp plugin list)" == *ponytail@ponytail* ]] || omp plugin install ponytail@ponytail
   [[ "$(omp plugin marketplace list)" == *danyuchn/asd-ste100-skill* ]] || omp plugin marketplace add danyuchn/asd-ste100-skill
   [[ "$(omp plugin list)" == *asd-ste100@asd-ste100-skill* ]] || omp plugin install asd-ste100@asd-ste100-skill
+fi
+# commit-time checks run through pre-commit; wire the hook once it is installed
+if command -v pre-commit >/dev/null 2>&1; then
+  (cd "$REPO" && pre-commit install >/dev/null)
+else
+  echo "WARN: pre-commit not found; the commit check is not installed"
 fi
 echo "harness installed from $REPO"
