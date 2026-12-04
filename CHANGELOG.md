@@ -15,6 +15,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - composer shape set to `claude` in config.yml; tok/s readout and provider icon turned off
 - README documents `/cc`, the bash push guard, and the commit caveats
 - DeepSeek key taken from `omp login` instead of `DEEPSEEK_API_KEY`; install prerequisites updated to match
+- `RULES.md` conflicts stop the pull as normal merge conflicts; the union merge attribute is gone
 
 ### Fixed
 - `/cc` committed only edits the edit tool wrote; it now takes every change under the current directory and groups them into logical commits

@@ -1,2 +1,0 @@
-# Rules are discrete append-only lines — on conflict keep BOTH sides, don't abort the pull.
-omp/agent/RULES.md merge=union
