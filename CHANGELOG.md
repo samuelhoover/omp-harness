@@ -19,6 +19,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - `install.sh` stops instead of overwriting an old `.pre-dotfiles` backup
 - `install.sh` prunes dangling theme links and wires `pre-commit` when installed
 - launcher drops the `w` split; `--file`, `--lines` and `--task` require a value
+- `check.sh` verifies links by repo-relative path, follows `PI_CODING_AGENT_DIR`, and launches the pane in both modes
 
 ### Fixed
 - `/cc` committed only edits the edit tool wrote; it now takes every change under the current directory and groups them into logical commits

@@ -7,12 +7,12 @@
 # ignores, malformed JSON, and rules or skills added without re-running
 # install.sh.
 #
-# Env: CHECK_AGENT_DIR — agent directory to inspect (default ~/.omp/agent; a
-#      testing hook, as OMP_LAUNCH_TMUX is for launch.sh)
+# Env: PI_CODING_AGENT_DIR — agent directory to inspect (default ~/.omp/agent,
+#      as in install.sh)
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-AGENT="${CHECK_AGENT_DIR:-$HOME/.omp/agent}"
+AGENT="${PI_CODING_AGENT_DIR:-$HOME/.omp/agent}"
 fail=0
 bad() { printf 'FAIL: %s\n' "$*"; fail=1; }
 
@@ -30,10 +30,7 @@ elif command -v uvx >/dev/null 2>&1; then
   sc=(uvx --from shellcheck-py shellcheck)
 fi
 if [ ${#sc[@]} -gt 0 ]; then
-  # SC2100 is a false positive on `split=split-window`; SC2059 is the intended
-  # %s template behind OMP_LAUNCH_CMD.
-  "${sc[@]}" --severity=warning --exclude=SC2100,SC2059 "$REPO"/omp/*.sh \
-    || bad "shellcheck findings"
+  "${sc[@]}" --severity=warning "$REPO"/omp/*.sh || bad "shellcheck findings"
 fi
 
 # every launcher knob appears in --help and in the README table
@@ -45,6 +42,30 @@ for k in $(grep -o 'OMP_LAUNCH_[A-Z]*' "$REPO/omp/launch.sh" | sort -u); do
   esac
   grep -q "$k" "$REPO/README.md" || bad "README.md omits $k"
 done
+
+# launcher: both modes open a pane for each split, on a private tmux server
+if command -v tmux >/dev/null 2>&1; then
+  srv="check-$$"
+  tmux_() { tmux -L "$srv" -f /dev/null "$@"; }
+  drafts="$(printf '%s\n' /tmp/omp-draft.*)"
+  if tmux_ new-session -d -s check 'sleep 60' 2>/dev/null; then
+    pane="$(tmux_ list-panes -t check -F '#{pane_id}')"
+    for mode in h v; do
+      TMUX=x TMUX_PANE="$pane" OMP_LAUNCH_TMUX="tmux -L $srv -f /dev/null" \
+        OMP_LAUNCH_SPLIT="$mode" OMP_LAUNCH_CMD='sleep 60 # %s' OMP_LAUNCH_OMP='sleep 60' \
+        OMP_LAUNCH_DELAY=0 "$REPO/omp/launch.sh" --task check </dev/null >/dev/null 2>&1 \
+        || bad "launch.sh $mode task failed"
+      TMUX=x TMUX_PANE="$pane" OMP_LAUNCH_TMUX="tmux -L $srv -f /dev/null" \
+        OMP_LAUNCH_SPLIT="$mode" OMP_LAUNCH_CMD='sleep 60 # %s' OMP_LAUNCH_OMP='sleep 60' \
+        OMP_LAUNCH_DELAY=0 "$REPO/omp/launch.sh" --file /dev/null </dev/null >/dev/null 2>&1 \
+        || bad "launch.sh $mode draft failed"
+    done
+    tmux_ kill-server 2>/dev/null
+    for f in /tmp/omp-draft.*; do
+      case "$drafts" in *"$f"*) ;; *) rm -f "$f" ;; esac
+    done
+  fi
+fi
 
 # config.yml only sets settings this omp version knows
 if command -v omp >/dev/null 2>&1 && command -v python3 >/dev/null 2>&1; then
@@ -87,17 +108,18 @@ for name, cfg in json.load(open(sys.argv[1]))["servers"].items():
 PY
 fi
 
-# rules, commands, skills and themes are linked from the agent directory into this repo
-for f in "$REPO"/omp/agent/rules/*.md "$REPO"/omp/agent/commands/*.md "$REPO"/omp/agent/skills/* "$REPO"/omp/agent/themes/*.json; do
-  [ -e "$f" ] || continue
-  case "$f" in
-    */rules/*) link="$AGENT/rules/$(basename "$f")" ;;
-    */commands/*) link="$AGENT/commands/$(basename "$f")" ;;
-    */themes/*) link="$AGENT/themes/$(basename "$f")" ;;
-    *) link="$AGENT/skills/$(basename "$f")" ;;
-  esac
-  [ "$(readlink "$link" 2>/dev/null)" = "$f" ] \
-    || bad "not linked: ${link#"$AGENT"/} (run omp/install.sh)"
+# top-level files and skill/rule/command/theme dirs are linked from this repo
+for f in config.yml AGENTS.md RULES.md models.yml lsp.json; do
+  [ -e "$REPO/omp/agent/$f" ] || continue
+  [ "$(readlink "$AGENT/$f" 2>/dev/null)" = "$REPO/omp/agent/$f" ] \
+    || bad "not linked: $f (run omp/install.sh)"
+done
+for d in rules commands skills themes; do
+  for f in "$REPO/omp/agent/$d"/*; do
+    [ -e "$f" ] || continue
+    [ "$(readlink "$AGENT/$d/$(basename "$f")" 2>/dev/null)" = "$f" ] \
+      || bad "not linked: $d/$(basename "$f") (run omp/install.sh)"
+  done
 done
 
 [ "$fail" -eq 0 ] || { printf 'harness checks failed\n'; exit 1; }
