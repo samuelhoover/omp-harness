@@ -3,6 +3,8 @@ bash:
   patterns:
     - match: git push*
       approval: deny
+    - match: git -* push*
+      approval: deny
   gitGuard: true
 modelRoles:
   default: anthropic/claude-sonnet-5-5:xhigh

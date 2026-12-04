@@ -20,6 +20,9 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - `/cc` committed only edits the edit tool wrote; it now takes every change under the current directory and groups them into logical commits
 - `/cc` restores the stale index entry omp leaves for a path that was staged and then committed, after the plan's go
 
+### Security
+- bash deny rule covers git global options before push, so `git -C <dir> push` is blocked
+
 ## 2026-11-13
 
 ### Added
