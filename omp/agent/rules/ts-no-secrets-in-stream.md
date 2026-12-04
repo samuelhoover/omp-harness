@@ -1,7 +1,7 @@
 ---
 name: ts-no-secrets-in-stream
 description: "Never read .env or ~/.aws/* into the stream and never print credential values — probe presence with status-only checks"
-condition: ["(^|[;&| ])cat \\.env($|[^a-zA-Z.])", "AWS_ACCESS_KEY_ID\\s*=|AWS_SECRET_ACCESS_KEY\\s*=", "get_credentials\\s*\\(", "\\.aws/(credentials|config)"]
+condition: ["(^|[^\\w.])\\.env(\\.\\w+)?\\b", "AWS_ACCESS_KEY_ID\\s*=|AWS_SECRET_ACCESS_KEY\\s*=", "get_credentials\\s*\\(", "\\.aws/(credentials|config)"]
 scope: ["tool:bash", "tool:read(*.env)", "tool:read(*.aws/credentials)", "tool:read(*.aws/config)"]
 ---
 

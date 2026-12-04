@@ -27,6 +27,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 
 ### Security
 - bash deny rule covers git global options before push, so `git -C <dir> push` is blocked
+- secrets rule interrupts any `.env` read, not only `cat .env`
 
 ## 2026-11-13
 
