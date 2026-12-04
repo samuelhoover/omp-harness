@@ -5,7 +5,7 @@ condition: ["(?s).+"]
 scope: ["tool:edit(*.py)", "tool:write(*.py)"]
 ---
 
-Any `.py` file you write or edit — script, module, or test — must be clean under basedpyright at `typeCheckingMode = "standard"`: zero errors, zero warnings. Verify with `uvx basedpyright <path>` and fix what it reports before finishing; never add a bare `# type: ignore` — a rule-scoped `# pyright: ignore[reportX]` is allowed only where a stub is genuinely wrong. With no config basedpyright defaults to the stricter `recommended`, so check at exactly this level by setting `typeCheckingMode = "standard"` in the project (`[tool.basedpyright]` in pyproject.toml, `basedpyright.toml`, or `pyrightconfig.json`); add `--level warning` to surface non-error diagnostics.
+Any `.py` file you write or edit — script, module, or test — must be clean under basedpyright at `typeCheckingMode = "standard"`: zero errors, zero warnings. Verify with `uvx basedpyright <path>` and fix what it reports before finishing; never add a bare `# type: ignore` — a rule-scoped `# pyright: ignore[reportX]` is allowed only where a stub is genuinely wrong. With no config basedpyright defaults to the stricter `recommended`, whose clean run also satisfies standard; add `--level warning` to surface non-error diagnostics. Do not add a basedpyright config to the user's project unless asked.
 
 What standard mode enforces (the rules that bite):
 - Annotate every parameter and return type: an unannotated parameter is `Unknown`, so uses of it go unchecked (`reportMissingParameterType`/`reportUnknown*` only become errors at strict — write the annotations anyway).
