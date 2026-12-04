@@ -10,7 +10,7 @@ My omp agent configuration: settings, context files, tool-scoped rules, a slash 
     omp/agent/config.yml    settings (modelRoles, statusLine, task, advisor off, …)
     omp/agent/AGENTS.md     behavioral guidelines
     omp/agent/RULES.md      generic one-line rules (union-merged on pull)
-    omp/agent/models.yml    deepseek provider definition (API key from DEEPSEEK_API_KEY env)
+    omp/agent/models.yml    deepseek v4 model overrides (key from omp login)
     omp/agent/lsp.json      LSP overrides (basedpyright, ruff, rust-analyzer)
     omp/agent/rules/        tool-scoped rules (no-browser, no-secrets, py-basedpyright)
     omp/agent/commands/     slash commands (/cc: omp commit protocol, strict Conventional Commits)
@@ -43,7 +43,7 @@ Not included (machine-local by design): credentials (~/.omp/agent/agent.db), ses
 
 ## Install on a new machine
 
-Prerequisites: omp installed, git identity set, DEEPSEEK_API_KEY in the environment.
+Prerequisites: omp installed, git identity set, each provider you use logged in with `omp login`.
 
     git clone https://github.com/samuelhoover/omp-harness.git ~/harness
     ~/harness/omp/install.sh

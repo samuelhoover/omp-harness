@@ -2,10 +2,8 @@ providers:
   deepseek:
     baseUrl: https://api.deepseek.com
     api: openai-completions
-    apiKey: DEEPSEEK_API_KEY
-    authHeader: true
-    models:
-      - id: deepseek-v4-pro
+    modelOverrides:
+      deepseek-v4-pro:
         name: DeepSeek V4 Pro
         reasoning: true
         thinking:
@@ -28,7 +26,7 @@ providers:
           extraBody:
             thinking:
               type: enabled
-      - id: deepseek-v4-flash
+      deepseek-v4-flash:
         name: DeepSeek V4 Flash
         reasoning: true
         thinking:
