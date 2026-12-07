@@ -10,6 +10,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - WISHLIST items 10-13: built-in command shadowing, hardcoded commit style, reminder-only rules, unexplained "Not yours"
 
 ### Changed
+- stdlib-first rule: an already-imported package's implementation wins over a new stdlib import (e.g., `np.ceil` over `math.ceil` when NumPy is imported)
 - commit rule in RULES.md: Conventional Commits 1.0.0, imperative present tense, lowercase description, no trailing periods; it overrides omp's built-in past-tense prompts and validators
 - `install.sh` and `check.sh` link and verify `omp/agent/commands/`
 - composer shape set to `claude` in config.yml; tok/s readout and provider icon turned off

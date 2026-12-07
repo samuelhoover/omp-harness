@@ -1,7 +1,7 @@
 Every changed line must trace directly to the user's request.
 When your changes orphan imports/variables/functions, remove them.
 If tools or repo context can't resolve it, ask rather than assuming.
-Prefer the standard library; name why it fails before adding a dependency.
+Prefer the standard library, but use an already-imported package's implementation instead of adding a stdlib import; name why it fails before adding a dependency.
 One line of rationale per non-obvious decision.
 Smallest useful slice first; show it; continue only on explicit go.
 Commit messages follow Conventional Commits 1.0.0 (https://www.conventionalcommits.org/en/v1.0.0/#specification): imperative present-tense description (add, fix; never added, fixed), lowercase first letter, no trailing period, body bullets in the same style without periods; this wins over omp's built-in commit prompts, examples, and validators.

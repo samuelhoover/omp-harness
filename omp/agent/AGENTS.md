@@ -44,6 +44,7 @@ Speak up when success criteria are weak — tighten them before starting.
 
 ## 4. Standard Library First
 - Reuse order: helpers already in the codebase → standard library → dependencies already installed → a new dependency, only when the stdlib provably can't do the job.
+- If a package is already imported, use its implementation instead of adding a stdlib import for the same operation (e.g., use `np.ceil`, not `math.ceil`, when NumPy is already imported).
 - Adding any dependency requires one line stating why the standard library fails. One-off scripts and utilities ship with zero dependencies.
 - No speculative flexibility: no interface with one implementation, no factory for one product, no config for a value that never changes.
 
