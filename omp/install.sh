@@ -54,10 +54,12 @@ drift() { # drift <dir>: warn about entries not mirrored from the repo
 for d in skills rules commands; do drift "$AGENT/$d"; done
 # marketplace plugins live in ~/.omp/plugins (machine-local): re-add ponytail and asd-ste100 on a fresh machine
 if command -v omp >/dev/null 2>&1; then
+  plugins="$(omp plugin list)"
   [[ "$(omp plugin marketplace list)" == *DietrichGebert/ponytail* ]] || omp plugin marketplace add DietrichGebert/ponytail
-  [[ "$(omp plugin list)" == *ponytail@ponytail* ]] || omp plugin install ponytail@ponytail
+  # ponytail lists as its npm runtime package or as the marketplace entry; either is installed
+  [[ "$plugins" == *@dietrichgebert/ponytail* || "$plugins" == *ponytail@ponytail* ]] || omp plugin install ponytail@ponytail
   [[ "$(omp plugin marketplace list)" == *danyuchn/asd-ste100-skill* ]] || omp plugin marketplace add danyuchn/asd-ste100-skill
-  [[ "$(omp plugin list)" == *asd-ste100@asd-ste100-skill* ]] || omp plugin install asd-ste100@asd-ste100-skill
+  [[ "$plugins" == *asd-ste100@asd-ste100-skill* ]] || omp plugin install asd-ste100@asd-ste100-skill
 fi
 # commit-time checks run through pre-commit; wire the hook once it is installed
 if command -v pre-commit >/dev/null 2>&1; then

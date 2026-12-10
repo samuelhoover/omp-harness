@@ -26,6 +26,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 ### Fixed
 - `/cc` committed only edits the edit tool wrote; it now takes every change under the current directory and groups them into logical commits
 - `/cc` restores the stale index entry omp leaves for a path that was staged and then committed, after the plan's go
+- `install.sh` recognizes ponytail by either the npm runtime package or the marketplace id, so re-runs stop retrying the install and hitting omp's duplicate-package conflict
 
 ### Security
 - bash deny rule covers git global options before push, so `git -C <dir> push` is blocked
