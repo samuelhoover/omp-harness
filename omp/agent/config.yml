@@ -7,40 +7,52 @@ bash:
       approval: deny
   gitGuard: true
 modelRoles:
-  default: anthropic/claude-sonnet-5-5:xhigh
-  tiny: anthropic/claude-haiku-5-5:low
-  smol: anthropic/claude-haiku-5-5:low
-  task: anthropic/claude-sonnet-5-5:high
-  commit: anthropic/claude-haiku-5-5:low
-  advisor: anthropic/claude-opus-5-5:max
+  default: anthropic/claude-sonnet-5-5:high
+  tiny: antigravity-cli/gemini-4-hydrogen:low
+  smol: antigravity-cli/gemini-4-hydrogen:low
+  task: antigravity-cli/gemini-4-hydrogen:high
+  commit: antigravity-cli/gemini-4-hydrogen:low
+  advisor: anthropic/claude-opus-5-5:high
   slow: anthropic/claude-opus-5-5:max
-  plan: anthropic/claude-opus-5-5:max
-  memory: anthropic/claude-haiku-5-5:low
-  widget: anthropic/claude-haiku-5-5:low
-defaultThinkingLevel: xhigh
+  plan: anthropic/claude-opus-5-5:xhigh
+  memory: antigravity-cli/gemini-4-hydrogen:low
+  widget: antigravity-cli/gemini-4-hydrogen:low
+defaultThinkingLevel: high
 retry:
   fallbackOn: any
   fallbackChains:
     default:
-      - deepseek/deepseek-flash:xhigh
+      - deepseek/deepseek-flash:high
     slow:
-      - deepseek/deepseek-flash:xhigh
+      - deepseek/deepseek-flash:max
     advisor:
-      - deepseek/deepseek-flash:xhigh
+      - deepseek/deepseek-flash:high
     plan:
-      - deepseek/deepseek-flash:xhigh
+      - deepseek/deepseek-flash:max
     task:
+      - anthropic/claude-sonnet-5-5:high
       - deepseek/deepseek-flash:high
     tiny:
+      - anthropic/claude-haiku-5-5:low
       - deepseek/deepseek-flash:low
     smol:
+      - anthropic/claude-haiku-5-5:low
       - deepseek/deepseek-flash:low
     commit:
+      - anthropic/claude-haiku-5-5:low
       - deepseek/deepseek-flash:low
     memory:
+      - anthropic/claude-haiku-5-5:low
       - deepseek/deepseek-flash:low
     widget:
+      - anthropic/claude-haiku-5-5:low
       - deepseek/deepseek-flash:low
+compaction:
+  idleEnabled: false
+  modelThresholds:
+    "antigravity-cli/gemini-*": "f200000"
+    "anthropic/*": "100%"
+    "deepseek/*": "100%"
 terminal:
   showProgress: true
 display:
