@@ -102,13 +102,13 @@ autolearn:
   autoContinue: false
   minToolCalls: 20
 secrets:
-  enabled: true
+  enabled: on
 autoResume: true
 checkpoint:
   enabled: true
 github:
   enabled: true
-hideThinkingBlock: true
+hideThinkingBlock: false
 cycleOrder:
   - smol
   - default
@@ -127,6 +127,6 @@ skills:
 theme:
   dark: cendre-medium
 composer:
-  shape: claude
+  shape: pi
   tokenRate: false
   providerIcon: false

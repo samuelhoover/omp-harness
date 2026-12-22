@@ -29,6 +29,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - Gemini 4 Hydrogen (Antigravity CLI) runs the `task`, `smol`, `tiny`, `commit`, `memory`, and `widget` roles, with Anthropic then DeepSeek fallbacks
 - `default` role on Sonnet 5.5 high; `advisor`, `plan`, and `slow` on Opus 5.5; default thinking level high
 - Gemini compacts at 200K tokens; Claude and DeepSeek compact only near a full window; idle compaction off
+- composer shape set to `pi` in config.yml; thinking blocks shown
 
 ### Fixed
 - `/cc` committed only edits the edit tool wrote; it now takes every change under the current directory and groups them into logical commits
