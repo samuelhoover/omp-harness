@@ -8,6 +8,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - `/cc [instructions]` slash command: the `omp commit` protocol (select, plan, preview, commit) with strict Conventional Commits 1.0.0
 - CHANGELOG.md, started from git history
 - WISHLIST items 10-13: built-in command shadowing, hardcoded commit style, reminder-only rules, unexplained "Not yours"
+- Oxford comma rule in RULES.md
 
 ### Changed
 - stdlib-first rule: an already-imported package's implementation wins over a new stdlib import (e.g., `np.ceil` over `math.ceil` when NumPy is imported)
