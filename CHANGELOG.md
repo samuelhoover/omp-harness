@@ -13,6 +13,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - `omp/agy-wrapper.sh`: macOS `agy` wrapper that keeps OAuth tokens on disk and avoids Google's 429 on omp's prompt opener
 
 ### Changed
+- thinking block shown again
 - stdlib-first rule: an already-imported package's implementation wins over a new stdlib import (e.g., `np.ceil` over `math.ceil` when NumPy is imported)
 - commit rule in RULES.md: Conventional Commits 1.0.0, imperative present tense, lowercase description, no trailing periods; it overrides omp's built-in past-tense prompts and validators
 - `install.sh` and `check.sh` link and verify `omp/agent/commands/`
@@ -29,6 +30,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - Gemini 4 Hydrogen (Antigravity CLI) runs the `task`, `smol`, `tiny`, `commit`, `memory`, and `widget` roles, with Anthropic then DeepSeek fallbacks
 - `default` role on Sonnet 5.5 high; `advisor`, `plan`, and `slow` on Opus 5.5; default thinking level high
 - Gemini compacts at 200K tokens; Claude and DeepSeek compact only near a full window; idle compaction off
+- composer shape set to `pi` in config.yml; thinking blocks shown
 
 ### Fixed
 - `/cc` committed only edits the edit tool wrote; it now takes every change under the current directory and groups them into logical commits
