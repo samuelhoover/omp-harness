@@ -9,6 +9,8 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - CHANGELOG.md, started from git history
 - WISHLIST items 10-13: built-in command shadowing, hardcoded commit style, reminder-only rules, unexplained "Not yours"
 - Oxford comma rule in RULES.md
+- `antigravity-usage` extension: Google AI Pro (Gemini) quota on the status line from `agy usage --json`
+- `omp/agy-wrapper.sh`: macOS `agy` wrapper that keeps OAuth tokens on disk and avoids Google's 429 on omp's prompt opener
 
 ### Changed
 - stdlib-first rule: an already-imported package's implementation wins over a new stdlib import (e.g., `np.ceil` over `math.ceil` when NumPy is imported)
@@ -23,6 +25,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - launcher drops the `w` split; `--file`, `--lines` and `--task` require a value
 - `check.sh` verifies links by repo-relative path, follows `PI_CODING_AGENT_DIR`, and launches the pane in both modes
 - Python rule no longer asks the agent to add a basedpyright config to the user's project
+- `install.sh` and `check.sh` link and verify `omp/agent/extensions/`
 
 ### Fixed
 - `/cc` committed only edits the edit tool wrote; it now takes every change under the current directory and groups them into logical commits

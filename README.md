@@ -1,6 +1,6 @@
 # harness
 
-My omp agent configuration: settings, context files, tool-scoped rules, a slash command, one skill, a theme. Everything is symlinked from `~/.omp/agent` so edits made through omp (e.g. `omp config set`) land in this repo — `git diff` shows config drift.
+My omp agent configuration: settings, context files, tool-scoped rules, a slash command, one skill, a theme, an extension. Everything is symlinked from `~/.omp/agent` so edits made through omp (e.g. `omp config set`) land in this repo — `git diff` shows config drift.
 
 ## Contents
 
@@ -16,6 +16,8 @@ My omp agent configuration: settings, context files, tool-scoped rules, a slash 
     omp/agent/commands/     slash commands (/cc: omp commit protocol, strict Conventional Commits)
     omp/agent/skills/       skills (research)
     omp/agent/themes/       custom themes (cendre-medium, the default dark theme)
+    omp/agent/extensions/   extensions (antigravity-usage: Google AI Pro quota on status line)
+    omp/agy-wrapper.sh      macOS agy wrapper (file token storage, strip --app-data-dir, ACP 429 workaround)
     omp/launch.sh           nvim→tmux launcher: agent pane with buffer context + constraints preloaded
     omp/install.sh          idempotent installer / re-linker
     omp/check.sh            consistency checks (pre-commit hook): knobs, settings, symlinks
@@ -40,6 +42,13 @@ Not included (machine-local by design): credentials (~/.omp/agent/agent.db), ses
   `PI_CONFIG_DIR`; `PI_CODING_AGENT_DIR` does not relocate it.
 - The bash tool refuses `git push*` (`bash.patterns`) and `bash.gitGuard` is on;
   pushes happen from your own shell.
+- `antigravity-usage.ts` registers a `UsageProvider` for `antigravity-cli` by
+  polling `agy usage --json` with `antigravity-oauth-token` copied into a temporary `HOME/.gemini` (because
+  `omp` lacks a native `antigravity-cli` usage fetcher and `agy usage` has no
+  `--gemini-dir` flag); remove it once `omp` adds native support.
+- On macOS (`agy >= 1.5.24`), `omp` needs `export PI_AGY_PATH="$HOME/harness/omp/agy-wrapper.sh"`
+  in your shell profile so `agy` writes OAuth tokens to disk instead of Keychain
+  and ACP sessions avoid the Google 429 prompt-opener block.
 
 ## Install on a new machine
 

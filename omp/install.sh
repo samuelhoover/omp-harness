@@ -23,7 +23,7 @@ link "$REPO/omp/agent/AGENTS.md"  "$AGENT/AGENTS.md"
 link "$REPO/omp/agent/RULES.md"   "$AGENT/RULES.md"
 link "$REPO/omp/agent/models.yml" "$AGENT/models.yml"
 link "$REPO/omp/agent/lsp.json" "$AGENT/lsp.json"
-for d in skills rules commands themes; do
+for d in skills rules commands themes extensions; do
   for s in "$REPO/omp/agent/$d"/*; do
     [ -e "$s" ] || continue
     link "$s" "$AGENT/$d/$(basename "$s")"
@@ -51,7 +51,7 @@ drift() { # drift <dir>: warn about entries not mirrored from the repo
     fi
   done
 }
-for d in skills rules commands; do drift "$AGENT/$d"; done
+for d in skills rules commands extensions; do drift "$AGENT/$d"; done
 # marketplace plugins live in ~/.omp/plugins (machine-local): re-add ponytail and asd-ste100 on a fresh machine
 if command -v omp >/dev/null 2>&1; then
   plugins="$(omp plugin list)"

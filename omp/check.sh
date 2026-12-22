@@ -108,13 +108,75 @@ for name, cfg in json.load(open(sys.argv[1]))["servers"].items():
 PY
 fi
 
+# antigravity-usage extension loads and parses quota buckets
+if command -v node >/dev/null 2>&1; then
+  node --input-type=module - "$REPO/omp/agent/extensions/antigravity-usage.ts" <<'JS' || bad "antigravity-usage.ts parser check failed"
+import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
+
+const { parseAgyUsage } = await import(pathToFileURL(process.argv[2]).href);
+const limits = parseAgyUsage({
+  command: {
+    data: {
+      groups: [
+        { name: "Claude and GPT models", buckets: [{ id: "3p-5h", window: "5h", remaining_fraction: 1 }] },
+        {
+          name: "Gemini Models",
+          buckets: [
+            { id: "gemini-weekly", window: "weekly", remaining_fraction: 0.0004, reset_time: "2026-12-23T02:30:13Z" },
+            { id: "gemini-5h", window: "5h", remaining_fraction: 0, reset_time: "invalid" },
+          ],
+        },
+      ],
+    },
+  },
+}, "acct-1");
+assert.equal(limits.length, 2);
+assert.equal(limits[0].window.id, "5h");
+assert.equal(limits[0].status, "exhausted");
+assert.equal(limits[0].window.resetsAt, undefined);
+assert.equal(limits[1].window.id, "7d");
+assert.equal(limits[1].amount.used, 100);
+assert.equal(limits[1].status, "warning");
+assert.equal(limits[1].window.resetsAt, Date.parse("2026-12-23T02:30:13Z"));
+assert.deepEqual(parseAgyUsage({}), []);
+JS
+fi
+
+# agy-wrapper.sh strips --app-data-dir, forces file tokens, rewrites acp only, and rejects bad binaries
+(
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+  cat >"$tmp/mock-agy" <<'SH'
+#!/usr/bin/env bash
+printf 'env=%s\nargs=%s\nstdin=%s\n' "${AGY_CLI_FORCE_FILE_TOKEN_STORAGE:-}" "$*" "$(cat)"
+SH
+  chmod +x "$tmp/mock-agy"
+
+  opener=$'omp\x27s trusted coding assistant'
+  out="$(printf '%s' "$opener" | PI_AGY_REAL_PATH="$tmp/mock-agy" "$REPO/omp/agy-wrapper.sh" --app-data-dir /tmp/a --app-data-dir=/tmp/b acp --stdio)"
+  [ "$out" = $'env=1\nargs=acp --stdio\nstdin=a trusted coding assistant' ] || exit 1
+
+  out="$(printf '%s' "$opener" | PI_AGY_REAL_PATH="$tmp/mock-agy" "$REPO/omp/agy-wrapper.sh" usage --json)"
+  [ "$out" = $'env=1\nargs=usage --json\nstdin='"$opener" ] || exit 1
+
+  out="$(printf '%s' "$opener" | PI_AGY_REAL_PATH="$tmp/mock-agy" "$REPO/omp/agy-wrapper.sh" acp --login)"
+  [ "$out" = $'env=1\nargs=acp --login\nstdin='"$opener" ] || exit 1
+
+  mkdir -p "$tmp/home/.omp/antigravity-cli/bin/1.0.0"
+  printf '#!/usr/bin/env bash\n' >"$tmp/home/.omp/antigravity-cli/bin/1.0.0/agy"
+  rc=0
+  HOME="$tmp/home" PI_AGY_REAL_PATH="$tmp/missing" "$REPO/omp/agy-wrapper.sh" --version >/dev/null 2>&1 || rc=$?
+  [ "$rc" -eq 127 ] || exit 1
+) || bad "agy-wrapper.sh behavior check failed"
+
 # top-level files and skill/rule/command/theme dirs are linked from this repo
 for f in config.yml AGENTS.md RULES.md models.yml lsp.json; do
   [ -e "$REPO/omp/agent/$f" ] || continue
   [ "$(readlink "$AGENT/$f" 2>/dev/null)" = "$REPO/omp/agent/$f" ] \
     || bad "not linked: $f (run omp/install.sh)"
 done
-for d in rules commands skills themes; do
+for d in rules commands skills themes extensions; do
   for f in "$REPO/omp/agent/$d"/*; do
     [ -e "$f" ] || continue
     [ "$(readlink "$AGENT/$d/$(basename "$f")" 2>/dev/null)" = "$f" ] \
