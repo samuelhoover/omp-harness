@@ -60,9 +60,7 @@ Safe to re-run anytime — it re-points symlinks and never touches files it didn
 
 ## Update
 
-Edits made through omp (config set, rules, skills) write through the symlinks into the repo. Commit them:
-
-    cd ~/harness && git add -A && git commit -m "…" && git push
+Edits made through omp (config set, rules, skills) write through the symlinks into the repo. Commit them with `/cc` from a session in `~/harness` (the pre-commit hook runs `omp/check.sh`), then push from your own shell.
 
 Pull on other machines: `git pull && ~/harness/omp/install.sh`.
 

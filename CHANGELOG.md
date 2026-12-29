@@ -37,6 +37,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - sharpshooter captures decisions from prompts of 8+ characters (was 16)
 - LSP diagnostics reported after every edit, not only on write
 - marketplace plugins report new versions at startup instead of upgrading silently; upgrade with `omp plugin upgrade`
+- README update steps commit with `/cc` and leave pushes to your own shell
 
 ### Removed
 - `models.yml` DeepSeek V4 overrides: no role used them, and the built-in entries support `low` thinking and image input
