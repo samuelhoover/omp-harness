@@ -171,7 +171,7 @@ SH
 ) || bad "agy-wrapper.sh behavior check failed"
 
 # top-level files and skill/rule/command/theme dirs are linked from this repo
-for f in config.yml AGENTS.md RULES.md models.yml lsp.json; do
+for f in config.yml AGENTS.md RULES.md lsp.json; do
   [ -e "$REPO/omp/agent/$f" ] || continue
   [ "$(readlink "$AGENT/$f" 2>/dev/null)" = "$REPO/omp/agent/$f" ] \
     || bad "not linked: $f (run omp/install.sh)"

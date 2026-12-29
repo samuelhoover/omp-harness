@@ -21,7 +21,6 @@ link() { # link <target> <linkpath>
 link "$REPO/omp/agent/config.yml" "$AGENT/config.yml"
 link "$REPO/omp/agent/AGENTS.md"  "$AGENT/AGENTS.md"
 link "$REPO/omp/agent/RULES.md"   "$AGENT/RULES.md"
-link "$REPO/omp/agent/models.yml" "$AGENT/models.yml"
 link "$REPO/omp/agent/lsp.json" "$AGENT/lsp.json"
 for d in skills rules commands themes extensions; do
   for s in "$REPO/omp/agent/$d"/*; do

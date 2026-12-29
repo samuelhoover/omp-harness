@@ -38,6 +38,9 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - LSP diagnostics reported after every edit, not only on write
 - marketplace plugins report new versions at startup instead of upgrading silently; upgrade with `omp plugin upgrade`
 
+### Removed
+- `models.yml` DeepSeek V4 overrides: no role used them, and the built-in entries support `low` thinking and image input
+
 ### Fixed
 - `/cc` committed only edits the edit tool wrote; it now takes every change under the current directory and groups them into logical commits
 - `/cc` restores the stale index entry omp leaves for a path that was staged and then committed, after the plan's go
