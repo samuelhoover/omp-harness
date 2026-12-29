@@ -12,7 +12,7 @@ modelRoles:
   smol: antigravity-cli/gemini-4-hydrogen:low
   task: antigravity-cli/gemini-4-hydrogen:high
   commit: antigravity-cli/gemini-4-hydrogen:low
-  advisor: anthropic/claude-opus-5-5:high
+  advisor: anthropic/claude-sonnet-5-5:high
   slow: anthropic/claude-opus-5-5:max
   plan: anthropic/claude-opus-5-5:xhigh
   memory: antigravity-cli/gemini-4-hydrogen:low
@@ -103,6 +103,10 @@ autolearn:
   minToolCalls: 20
 memory:
   backend: sharpshooter
+sharpshooter:
+  minPromptLength: 8
+lsp:
+  diagnosticsOnEdit: true
 secrets:
   enabled: on
 autoResume: true

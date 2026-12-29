@@ -33,6 +33,9 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - Gemini compacts at 200K tokens; Claude and DeepSeek compact only near a full window; idle compaction off
 - composer shape set to `pi` in config.yml; thinking blocks shown
 - Claude and DeepSeek compact at 85% of the window instead of near-full, leaving room for long outputs
+- `advisor` role on Sonnet 5.5 high
+- sharpshooter captures decisions from prompts of 8+ characters (was 16)
+- LSP diagnostics reported after every edit, not only on write
 
 ### Fixed
 - `/cc` committed only edits the edit tool wrote; it now takes every change under the current directory and groups them into logical commits
