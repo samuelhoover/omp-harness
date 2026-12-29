@@ -11,6 +11,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - Oxford comma rule in RULES.md
 - `antigravity-usage` extension: Google AI Pro (Gemini) quota on the status line from `agy usage --json`
 - `omp/agy-wrapper.sh`: macOS `agy` wrapper that keeps OAuth tokens on disk and avoids Google's 429 on omp's prompt opener
+- `session-tips` extension: a random omp usage tip when a session opens or resumes
 
 ### Changed
 - sharpshooter memory backend enabled for per-project decision files

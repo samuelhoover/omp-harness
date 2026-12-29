@@ -15,7 +15,7 @@ My omp agent configuration: settings, context files, tool-scoped rules, a slash 
     omp/agent/commands/     slash commands (/cc: omp commit protocol, strict Conventional Commits)
     omp/agent/skills/       skills (research)
     omp/agent/themes/       custom themes (cendre-medium, the default dark theme)
-    omp/agent/extensions/   extensions (antigravity-usage: Google AI Pro quota on status line)
+    omp/agent/extensions/   extensions (antigravity-usage: Google AI Pro quota on status line; session-tips: a usage tip on session open/resume)
     omp/agy-wrapper.sh      macOS agy wrapper (file token storage, strip --app-data-dir, ACP 429 workaround)
     omp/launch.sh           nvim→tmux launcher: agent pane with buffer context + constraints preloaded
     omp/install.sh          idempotent installer / re-linker
