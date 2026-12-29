@@ -51,8 +51,8 @@ compaction:
   idleEnabled: false
   modelThresholds:
     "antigravity-cli/gemini-*": "f200000"
-    "anthropic/*": "100%"
-    "deepseek/*": "100%"
+    "anthropic/*": "85%"
+    "deepseek/*": "85%"
 terminal:
   showProgress: true
 display:
