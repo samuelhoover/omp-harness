@@ -34,7 +34,7 @@ Not included (machine-local by design): credentials (~/.omp/agent/agent.db), ses
   linked by `install.sh` — they stay machine-local.
 - Ponytail is the upstream marketplace plugin (`ponytail@ponytail`): its state lives in
   `~/.omp/plugins` (machine-local), `install.sh` re-adds it when missing, and
-  `marketplace.autoUpdate: auto` upgrades it silently at startup.
+  `marketplace.autoUpdate: notify` reports new versions at startup; upgrade with `omp plugin upgrade`.
 - ASD-STE100 is the upstream marketplace plugin (`asd-ste100@asd-ste100-skill`).
   Its `SKILL.md` sits at the repo root, which omp does not scan for plugins, so
   `skills.customDirectories` points at the marketplace clone instead.

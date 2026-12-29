@@ -126,7 +126,7 @@ dev:
 claudeResets:
   autoRedeem5h: "no"
 marketplace:
-  autoUpdate: auto
+  autoUpdate: notify
 skills:
   customDirectories:
     - ~/.omp/plugins/cache/marketplaces

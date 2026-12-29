@@ -36,6 +36,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - `advisor` role on Sonnet 5.5 high
 - sharpshooter captures decisions from prompts of 8+ characters (was 16)
 - LSP diagnostics reported after every edit, not only on write
+- marketplace plugins report new versions at startup instead of upgrading silently; upgrade with `omp plugin upgrade`
 
 ### Fixed
 - `/cc` committed only edits the edit tool wrote; it now takes every change under the current directory and groups them into logical commits
