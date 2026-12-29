@@ -40,6 +40,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 
 ### Removed
 - `models.yml` DeepSeek V4 overrides: no role used them, and the built-in entries support `low` thinking and image input
+- RULES.md lines repeated in AGENTS.md: stdlib-first, rationale, smallest slice and diff, reordering sign-off, and terse output
 
 ### Fixed
 - `/cc` committed only edits the edit tool wrote; it now takes every change under the current directory and groups them into logical commits
