@@ -101,6 +101,8 @@ autolearn:
   enabled: true
   autoContinue: false
   minToolCalls: 20
+memory:
+  backend: sharpshooter
 secrets:
   enabled: on
 autoResume: true

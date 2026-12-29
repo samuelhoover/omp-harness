@@ -13,6 +13,7 @@ Notable changes to this harness. Format follows [Keep a Changelog](https://keepa
 - `omp/agy-wrapper.sh`: macOS `agy` wrapper that keeps OAuth tokens on disk and avoids Google's 429 on omp's prompt opener
 
 ### Changed
+- sharpshooter memory backend enabled for per-project decision files
 - thinking block shown again
 - stdlib-first rule: an already-imported package's implementation wins over a new stdlib import (e.g., `np.ceil` over `math.ceil` when NumPy is imported)
 - commit rule in RULES.md: Conventional Commits 1.0.0, imperative present tense, lowercase description, no trailing periods; it overrides omp's built-in past-tense prompts and validators
